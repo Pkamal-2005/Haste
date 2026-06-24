@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Maximize2, Minimize2, RotateCcw, Settings as SettingsIcon } from "lucide-react";
@@ -19,25 +18,6 @@ import { fmt } from "@/lib/calc";
 import type { TestConfig } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Haste — A premium typing experience" },
-      {
-        name: "description",
-        content:
-          "Haste is a minimalist, lightning-fast typing test. Measure WPM, accuracy, and consistency with a beautiful, modern interface.",
-      },
-      { property: "og:title", content: "Haste — A premium typing experience" },
-      {
-        property: "og:description",
-        content: "Measure WPM, accuracy, and consistency in a minimalist, modern interface.",
-      },
-    ],
-  }),
-  component: App,
-});
-
 const DEFAULT_CFG: TestConfig = {
   mode: "time",
   modifier: "none",
@@ -45,7 +25,7 @@ const DEFAULT_CFG: TestConfig = {
   wordCount: 25,
 };
 
-function App() {
+export default function App() {
   const [cfg, setCfg] = useState<TestConfig>(DEFAULT_CFG);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [zenMode, setZenMode] = useState(false);
